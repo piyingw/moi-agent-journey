@@ -1,0 +1,6 @@
+{
+  "api": "j2-worker-v2",
+  "python": "3.12",
+  "entrypoint": "journey.native_worker",
+  "process_tracking": "owned-process-journal-v1"
+}

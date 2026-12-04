@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "api": "j2-worker-v2",
+  "contract": {
+    "api": "j2-worker-v2",
+    "python": "3.12",
+    "entrypoint": "journey.native_worker",
+    "process_tracking": "owned-process-journal-v1",
+    "requirements": {
+      "requirements-functional.txt": "b57c2addca9bd23e9453f41d3837fa57b0e827f022188651e3c420490d86a48f",
+      "requirements-feishu.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568"
+    }
+  },
+  "runtime_contract": "3018d6b0aa8c47b01679d27fa619489223b11918dce55f2b7f49f461d3267484",
+  "files": {
+    "runtime/j2_worker.py": "df7b397fe4b7195dbd3f166f0119bbc73e57594b44c40d249064c1871323362a",
+    "runtime/process_control.py": "3fbc06d8ce36ecb94b1acd628afefc2b4da2f77ff6752341670bfd7e9e78ee6d",
+    "runtime/protocol.json": "409a7ff67d9e79d6fcd37cb91d580935e9bbf58e63286b86f4cda4d346108de3",
+    "requirements-functional.txt": "b57c2addca9bd23e9453f41d3837fa57b0e827f022188651e3c420490d86a48f",
+    "requirements-feishu.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568"
+  },
+  "runtime_source_sha256": "3c64ad732904a5116dab25bb0d5a196730b1dd5bfaf6814f1226267f27113566",
+  "source_commit": "df6d9ad7a5952668fa48bd3e953f00a117addfb7",
+  "source_kind": "committed",
+  "reference": {
+    "url": "https://github.com/matrixorigin/matrixflow/pull/23393",
+    "commit": "f27a3ffcc9dcad1654dc5d0a2c918466ff43b77e"
+  }
+}
