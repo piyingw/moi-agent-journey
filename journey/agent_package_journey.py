@@ -69,7 +69,8 @@ class AgentPackageJourney(ResourceJourney):
             raise
         if expected_status is not None:
             return False
-        if result.get('code') != 0 or not isinstance(result.get('data'), dict):
+        success_codes = (None, 0, 200, '0', '200', 'OK', '')
+        if result.get('code') not in success_codes or not isinstance(result.get('data'), dict):
             raise Failure('invalid_package_load_response')
         return result['data']
 

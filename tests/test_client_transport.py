@@ -82,11 +82,23 @@ class ClientTransportTests(unittest.TestCase):
             for expected in ('OK', 0):
                 for actual in ('OK', 0, 1):
                     client.request = Mock(return_value={'code': actual, 'data': {'id': 'fixture'}})
-                    if actual == expected:
+                    accepted = actual == expected or expected == 0 and actual == 'OK'
+                    if accepted:
                         self.assertEqual(client.upload_multipart('/upload', path, expected_code=expected), {'id': 'fixture'})
                     else:
                         with self.assertRaises(Failure):
                             client.upload_multipart('/upload', path, expected_code=expected)
+
+    def test_upload_ok_response_still_requires_structured_data(self):
+        client = Client('https://example.invalid', 'synthetic-pat')
+        client.request = Mock(return_value={'code': 'OK', 'data': None})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'fixture.zip'
+            path.write_bytes(b'synthetic')
+            with self.assertRaises(Failure) as raised:
+                client.upload_multipart('/upload', path, expected_code=0)
+        self.assertEqual(raised.exception.code, 'upload_product_error')
+        self.assertEqual(raised.exception.details, {'product_code': 'OK'})
 
     def test_network_failures_are_classified_without_remote_error_text(self):
         for error, category in (

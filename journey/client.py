@@ -302,7 +302,8 @@ class Client:
         raw += path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
         result = self.request("POST", endpoint, raw=raw,
                               content_type="multipart/form-data; boundary=" + boundary)
-        if result.get("code") != expected_code or not isinstance(result.get("data"), dict):
+        success_codes = (0, "OK") if expected_code == 0 else (expected_code,)
+        if result.get("code") not in success_codes or not isinstance(result.get("data"), dict):
             code = result.get('code')
             if not isinstance(code, (str, int)) or isinstance(code, bool) or len(str(code)) > 80:
                 code = None

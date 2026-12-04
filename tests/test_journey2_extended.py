@@ -53,6 +53,15 @@ class ExtendedTests(unittest.TestCase):
         self.assertEqual(journey.state['cleanup'],'incomplete')
         self.assertFalse(any(c.args[0]=='PATCH' for c in ex.client.product.call_args_list))
 
+    def test_package_load_accepts_current_success_envelope_and_rejects_errors(self):
+        ex = self.execution()
+        journey = AgentPackageJourney(ex, {'mode': 'roundtrip'}, [])
+        ex.client.request.return_value = {'code': 'OK', 'data': {'version': {'status': 'runnable'}}}
+        self.assertEqual(journey.load(b'package'), {'version': {'status': 'runnable'}})
+        ex.client.request.return_value = {'code': 'BAD', 'data': {}}
+        with self.assertRaisesRegex(Failure, 'invalid_package_load_response'):
+            journey.load(b'package')
+
     def test_exported_package_publishes_as_binary_and_still_scans_nested_secrets(self):
         ex = self.execution()
         ex.model = 'fixture-model'
